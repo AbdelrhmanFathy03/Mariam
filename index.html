@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariam & Abdo - Wedding Invitation</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-light: #F6F4EB;
+            --text-dark: #333333;
+            --accent-gold: #E5A93C;
+            --btn-green: #475442;
+            --card-bg: #FFFFFF;
+            --font-names: 'Alex Brush', cursive;
+            --font-serif: 'Cinzel', serif;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* ================= القسم الأول: الفيديو والنصوص ================= */
+        .hero-split {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            padding: 40px 8%;
+            background: linear-gradient(rgba(246, 244, 235, 0.8), rgba(246, 244, 235, 0.9)), url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+        }
+
+        .hero-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .names-title {
+            font-family: var(--font-names);
+            font-size: 5.5rem;
+            line-height: 1.1;
+            font-weight: 400;
+            color: var(--text-dark);
+        }
+
+        .names-title .amp {
+            color: var(--accent-gold);
+            font-size: 3.5rem;
+            font-family: var(--font-serif);
+            display: block;
+            margin: 10px 0;
+        }
+
+        .hero-quote {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #555;
+            margin: 20px 0 30px;
+        }
+
+        /* حاوية الفيديو */
+        .hero-video {
+            flex: 1.2;
+            max-width: 600px;
+            position: relative;
+            /* ضروري لضبط مكان الزرار العائم */
+            /* تم إزالة overflow:hidden لكي يظهر الزرار خارج الحدود */
+        }
+
+        .hero-video video {
+            width: 100%;
+            display: block;
+            border-radius: 20px;
+            background-color: #000;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        /* زرار تشغيل الفيديو (عائم على الحافة السفلية) */
+        .play-video-btn {
+            position: absolute;
+            bottom: 0;
+            /* يبدأ من الحافة السفلية */
+            left: 50%;
+            transform: translate(-50%, 50%);
+            /* يخرّج نص الزرار بره الفيديو بالظبط */
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background-color: var(--btn-green);
+            color: #fff;
+            border: 2px solid #fff;
+            /* إطار أبيض عشان يفصله عن الفيديو والخلفية */
+            border-radius: 30px;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .play-video-btn:hover {
+            background-color: #353f31;
+            transform: translate(-50%, 50%) scale(1.05);
+        }
+
+        /* ================= العداد التنازلي ================= */
+        .countdown-section {
+            padding: 80px 20px 20px;
+            background-color: var(--bg-light);
+        }
+
+        .countdown-heading {
+            font-family: var(--font-names);
+            font-size: 3.5rem;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background-color: var(--card-bg);
+            padding: 20px 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            min-width: 100px;
+            border: 1px solid #EAE6D9;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 2.5rem;
+            font-family: var(--font-serif);
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .time-box small {
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #666;
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* ================= القسم الثالث: المكان ================= */
+        .location-section {
+            padding: 60px 20px 80px;
+            text-align: center;
+            background-color: var(--bg-light);
+        }
+
+        .section-heading {
+            font-family: var(--font-names);
+            font-size: 4rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .section-subheading {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 60px;
+            letter-spacing: 1px;
+        }
+
+        .location-card {
+            background-color: var(--card-bg);
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 15px;
+            padding: 50px 30px 40px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .heart-icon-wrapper {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background-color: #EAE6D9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .heart-icon-wrapper svg {
+            width: 24px;
+            height: 24px;
+            color: var(--text-dark);
+        }
+
+        .venue-name {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--text-dark);
+        }
+
+        .time-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #555;
+            font-family: var(--font-serif);
+        }
+
+        .time-row svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .address {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            border: 1px solid #eee;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background-color: #F0EDE1;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: background 0.3s ease;
+            border: 1px solid #DCD9CC;
+        }
+
+        .map-btn:hover {
+            background-color: #E4E0D1;
+        }
+
+        .map-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* ================= زرار الأغنية العائم ================= */
+        .music-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--btn-green);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .music-toggle svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        /* الموبايل */
+        @media (max-width: 900px) {
+            .hero-split {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 100px 20px 40px;
+                gap: 40px;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .names-title {
+                font-size: 4.5rem;
+            }
+
+            .hero-video {
+                max-width: 100%;
+                margin-bottom: 30px;
+            }
+
+            /* مسافة عشان الزرار مايغطيش على الكلام تحته */
+            .time-box {
+                padding: 15px;
+                min-width: 80px;
+            }
+
+            .time-box span {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-toggle" id="musicToggle">
+        <svg id="speakerIcon" viewBox="0 0 24 24">
+            <path
+                d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" />
+        </svg>
+    </button>
+
+    <section class="hero-split">
+        <div class="hero-text">
+            <p class="hero-subtitle">We Are Getting Married</p>
+            <h1 class="names-title">Abdo<span class="amp">&</span>Mariam</h1>
+            <p class="hero-quote">"Together is a beautiful place to be. We can't wait to celebrate our special day with
+                you."</p>
+        </div>
+
+        <div class="hero-video" id="videoContainer">
+            <video id="myVideo" loop playsinline>
+                <source src="video.mp4" type="video/mp4">
+            </video>
+            <button class="play-video-btn" id="playBtn">▶ Play Video</button>
+        </div>
+    </section>
+
+    <section class="countdown-section" id="countdownSection">
+        <h2 class="countdown-heading">Counting Down</h2>
+        <div class="countdown-container" id="countdown">
+            <div class="time-box"><span id="days">00</span><small>Days</small></div>
+            <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+            <div class="time-box"><span id="minutes">00</span><small>Minutes</small></div>
+            <div class="time-box"><span id="seconds">00</span><small>Seconds</small></div>
+        </div>
+    </section>
+
+    <section class="location-section">
+        <h2 class="section-heading">Where We Celebrate</h2>
+        <p class="section-subheading">The place where we'll say "I do"</p>
+
+        <div class="location-card">
+            <div class="heart-icon-wrapper">
+                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path
+                        d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                </svg>
+            </div>
+
+            <h3 class="venue-name">City Mark Resort</h3>
+
+            <div class="time-row">
+                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+                <span>Event Time: 00:00h</span>
+            </div>
+
+            <p class="address">Date: 00 00, 0000</p>
+
+            <div class="map-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3453.6!2d31.2!3d30.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDAwJzAwLjAiTiAzMcKwMTInMDAuMCJF!5e0!3m2!1sen!2seg!4v1700000000000!5m2!1sen!2seg"
+                    allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <a href="https://maps.app.goo.gl/cBV9wy6xnWBV51Ay7" target="_blank" class="map-btn">
+                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                    <path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                </svg>
+                Open in Maps
+            </a>
+        </div>
+    </section>
+
+    <script>
+        const video = document.getElementById("myVideo");
+        const playBtn = document.getElementById("playBtn");
+        const videoContainer = document.getElementById("videoContainer");
+
+        const bgMusic = document.getElementById("bgMusic");
+        const musicToggle = document.getElementById("musicToggle");
+        const speakerIcon = document.getElementById("speakerIcon");
+        const countdownSection = document.getElementById("countdownSection");
+
+        let isMusicPlaying = false;
+        let isUserPlayingVideo = false;
+
+        const iconPlaying = '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
+        const iconMuted = '<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>';
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                speakerIcon.innerHTML = iconMuted;
+            } else {
+                bgMusic.play().catch(e => console.log("المتصفح يمنع التشغيل التلقائي"));
+                speakerIcon.innerHTML = iconPlaying;
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+
+        musicToggle.addEventListener("click", toggleMusic);
+
+        playBtn.addEventListener("click", function () {
+            if (video.paused) {
+                video.play();
+                playBtn.innerHTML = "⏸ Pause";
+                isUserPlayingVideo = true;
+                if (isMusicPlaying) toggleMusic();
+            } else {
+                video.pause();
+                playBtn.innerHTML = "▶ Play Video";
+                isUserPlayingVideo = false;
+            }
+        });
+
+        // 1. مراقبة قسم الأغنية: تشتغل أوتوماتيك لما ننزل للعداد
+        const musicObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !isMusicPlaying) {
+                    toggleMusic();
+                }
+            });
+        }, { threshold: 0.3 });
+        musicObserver.observe(countdownSection);
+
+        // 2. مراقبة الفيديو: يقف لو نزلنا تحت، ويرجع يشتغل لو طلعنا تاني
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    video.pause();
+                } else {
+                    if (isUserPlayingVideo) {
+                        video.play().catch(e => console.log("Play interrupted"));
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+        videoObserver.observe(videoContainer);
+
+        // --- العداد التنازلي ---
+        const weddingDate = new Date("April 26, 2026 19:00:00").getTime();
+
+        const timer = setInterval(function () {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.getElementById("countdown").innerHTML = "<h3 style='font-family: var(--font-serif); font-size: 2rem; color: var(--text-dark);'>Today is the Day!</h3>";
+            }
+        }, 1000);
+    </script>
+</body>
+
+</html>
